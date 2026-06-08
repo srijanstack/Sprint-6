@@ -1,20 +1,22 @@
 import { useEffect, useState } from "react";
 import Card from "./Card";
 import { fetchProducts } from "../APIs/productAPI";
+import Loader from "./Loader";
 
-function Main() {
+function ProductList() {
   const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState([]);
-  
+
   useEffect(() => {
     async function getProducts() {
       const data = await fetchProducts();
-      if (!data) console.error("No Data");
-      console.log(data);
-      setProducts(data.products);
+      if (data && data.products) {
+        setProducts(data.products);
+      }
     }
     getProducts();
   }, []);
+
+  if (products.length === 0) return <Loader />;
 
   return (
     <>
@@ -27,4 +29,4 @@ function Main() {
   );
 }
 
-export default Main;
+export default ProductList;
