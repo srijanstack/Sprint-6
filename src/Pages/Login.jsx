@@ -5,7 +5,7 @@ import { UserContext } from "../Contexts/UserContext";
 function LogInPage() {
   const [userName, setUserName] = useState("");
   const { user, setUser } = useContext(UserContext);
-  const handleUserSubmit = (e) => {
+  const handleUserSubmit = () => {
     const user = {
       username: userName,
       auth: "USER",
