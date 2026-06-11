@@ -12,7 +12,6 @@ export async function fetchProducts() {
 export async function fetchProductDetail(id) {
     try {
         const res = await api.get(`/product/${id}`);
-        console.log(res.data)
         return res.data
     } catch (err) {
         console.error(err)

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import Card from "./Card";
+import Card from "../Components/Card";
 import { fetchProducts } from "../APIs/productAPI";
-import Loader from "./Loader";
+import Loader from "../Components/Loader";
 
 function ProductList() {
   const [products, setProducts] = useState([]);
@@ -15,6 +15,8 @@ function ProductList() {
     }
     getProducts();
   }, []);
+
+  
 
   if (products.length === 0) return <Loader />;
 
