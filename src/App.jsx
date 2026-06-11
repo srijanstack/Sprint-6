@@ -7,6 +7,8 @@ import { CartContext } from "./Contexts/CartContext";
 import { getCartLocalStorage } from "./Utils/cartUpdate";
 import Cart from "./Pages/Cart";
 import { setCartLocalStorage } from "./Utils/cartUpdate";
+import LogInPage from "./Pages/Login";
+import { UserContext } from "./Contexts/UserContext";
 
 function App() {
   const [cart, setCart] = useState(() => {
@@ -14,7 +16,17 @@ function App() {
     return data;
   });
   
-  const [cartTotal, setCartTotal] = useState(0)
+  const [cartTotal, setCartTotal] = useState(0);
+
+  const [user, setUser] = useState({
+    username: "",
+    auth: "GUEST"
+  })
+
+  const setUserLocalStorage = (user) => {
+      localStorage.setItem('user', JSON.stringify(user));
+      setUser(user);
+  }
 
   const setLocalStorageCart = (cart) => {
     setCart(cart);
@@ -25,15 +37,18 @@ function App() {
     <>
       <BrowserRouter>
         <CartContext.Provider value={{ cart, setCart: setLocalStorageCart, cartTotal, setCartTotal}}>
+          <UserContext.Provider value={{setUser: setUserLocalStorage, user}}>
           <Header />
-          <main className="p-10 flex items-center justify-center bg-gray-50">
+          <main className="p-10 grid items-center justify-center bg-gray-50">
             <Routes>
               <Route path="/products" element={<ProductList />} />
               <Route path="/product/:id" element={<ProductDetail />} />
               <Route path="/cart" element={<Cart />} />
+              <Route path="/login" element={<LogInPage/>} />
               <Route path="*" />
             </Routes>
           </main>
+          </UserContext.Provider>
         </CartContext.Provider>
       </BrowserRouter>
     </>
