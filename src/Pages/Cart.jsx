@@ -4,6 +4,7 @@ import { CartContext } from "../Contexts/CartContext";
 import { fetchProductDetail } from "../APIs/productAPI";
 import EmptyCart from "../Components/NoCart";
 import Loader from "../Components/Loader";
+import { useNavigate } from "react-router-dom";
 
 function Cart() {
   const [products, setProducts] = useState([]);
@@ -104,9 +105,12 @@ function Item({ item, quant, deleteItem }) {
 
 function Checkout({ cartTotal, discount }) {
   const { setCartTotal } = useContext(CartContext);
+  const navigate = useNavigate()
   useEffect(() => {
     setCartTotal(cartTotal - discount);
+    console.log("set cart total", cartTotal - discount)
   }, [cartTotal, discount, setCartTotal]);
+
   return (
     <>
       <div className="my-2 border w-fit rounded-b-md border-gray-300 flex flex-col  px-5 py-3 gap-2 text-lg font-medium self-end">
@@ -120,7 +124,7 @@ function Checkout({ cartTotal, discount }) {
           Total:{" "}
           <span className="text-red-500">{`${(cartTotal - discount).toFixed(2)}`}</span>{" "}
         </h1>
-        <button className="w-30 h-10 text-md font-normal bg-red-500 text-white rounded-md">
+        <button className="w-30 h-10 text-md font-normal bg-red-500 text-white rounded-md" onClick={()=>navigate("/checkout")}>
           Checkout
         </button>
       </div>

@@ -10,6 +10,7 @@ import { setCartLocalStorage } from "./Utils/cartUpdate";
 import LogInPage from "./Pages/Login";
 import { UserContext } from "./Contexts/UserContext";
 import AuthRoute from "./Routes/AuthRoute";
+import Checkout from "./Pages/Checkout";
 
 function App() {
   const [cart, setCart] = useState(() => {
@@ -56,7 +57,7 @@ function App() {
                 <Route path="/product/:id" element={<ProductDetail />} />
                 <Route path="/cart" element={<Cart />} />
                 <Route path="/login" element={<LogInPage />} />
-                <Route path="/checkout" element={<AuthRoute></AuthRoute>} />
+                <Route path="/checkout" element={<AuthRoute><Checkout/></AuthRoute>} />
                 <Route path="*" />
               </Routes>
             </main>
