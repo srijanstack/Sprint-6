@@ -26,14 +26,12 @@ This is an e-commerce front-end from the Prodesk-IT internship program
 --- 
 ## Preview
 
-Products page
 [!Preview-1](Preview/Screenshot%202026-06-12%20122357.png)
 
-Product detail page
-[!Preview-1](Preview/Screenshot%202026-06-12%20122417.png)
 
-Cart page
-[!Preview-1](Preview/Screenshot%202026-06-12%20122434.png)
+[!Preview-2](Preview/Screenshot%202026-06-12%20122417.png)
 
-Checkout page
-[!Preview-1](Preview/Screenshot%202026-06-12%20122508.png)
+[!Preview-3](Preview/Screenshot%202026-06-12%20122434.png)
+
+
+[!Preview-4](Preview/Screenshot%202026-06-12%20122508.png)
