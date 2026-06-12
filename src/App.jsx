@@ -12,6 +12,7 @@ import { UserContext } from "./Contexts/UserContext";
 import AuthRoute from "./Routes/AuthRoute";
 import Checkout from "./Pages/Checkout";
 import ErrorRoute from "./Components/ErrorRoute.jsx";
+import Footer from "./Components/Footer.jsx";
 
 function App() {
   const [cart, setCart] = useState(() => {
@@ -52,7 +53,7 @@ function App() {
         >
           <UserContext.Provider value={{ setUser: setUserLocalStorage, user }}>
             <Header />
-            <main className="p-10 grid items-center justify-center bg-gray-50">
+            <main className="p-10 grid items-center justify-center bg-gray-50 min-h-screen">
               <Routes>
                 <Route path="/products" element={<ProductList />} />
                 <Route path="/product/:id" element={<ProductDetail />} />
@@ -62,6 +63,7 @@ function App() {
                 <Route path="*" element={<ErrorRoute/>}/>
               </Routes>
             </main>
+            <Footer/>
           </UserContext.Provider>
         </CartContext.Provider>
       </BrowserRouter>

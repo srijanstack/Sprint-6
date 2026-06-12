@@ -1,16 +1,39 @@
-# React + Vite
+# Sprint 6
+This is an e-commerce front-end from the Prodesk-IT internship program
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+---
 
-Currently, two official plugins are available:
+## Features 
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### 1. Product List Page (Catalog)
+* **Product Grid Layout:** Responsive display of available products with images, titles, and prices.
+* **Navigation:** Direct links on product cards to view detailed information.
 
-## React Compiler
+### 2. Product Detail Page
+* **Description:** Detailed information about the product features.
+* **Cart Actions:** Prominent "Add to Cart" button to update the shopping cart.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 3. Shopping Cart Page
+* **Itemized List:** Displays all selected products with their details and individual prices.
+* **Items Controls:** Easy-to-use options to update  or remove products entirely.
+* **Price Calculation:** Live updates of the order subtotal.
 
-## Expanding the ESLint configuration
+### 4. Checkout Page
+* **User Information Form:** Simple inputs for customer details.
+* **Order Summary:** Final breakdown of items and total cost before purchasing.
+* **Order Confirmation:** Explicit call-to-action to finalize the order.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+--- 
+## Preview
+
+Products page
+[!Preview-1](Preview/Screenshot%202026-06-12%20122357.png)
+
+Product detail page
+[!Preview-1](Preview/Screenshot%202026-06-12%20122417.png)
+
+Cart page
+[!Preview-1](Preview/Screenshot%202026-06-12%20122434.png)
+
+Checkout page
+[!Preview-1](Preview/Screenshot%202026-06-12%20122508.png)

@@ -92,7 +92,7 @@ function Item({ item, quant, deleteItem }) {
             className="h-8 w-8 rounded-[50%] border border-gray-500"
             loading="lazy"
           />
-          <h1>Product</h1>
+          <h1>{item.title}</h1>
         </div>
         <div className="flex justify-around w-1/2">
           <p>{item.price}</p>
