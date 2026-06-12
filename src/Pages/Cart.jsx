@@ -90,6 +90,7 @@ function Item({ item, quant, deleteItem }) {
             src={item.thumbnail}
             alt={item.title}
             className="h-8 w-8 rounded-[50%] border border-gray-500"
+            loading="lazy"
           />
           <h1>Product</h1>
         </div>

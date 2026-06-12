@@ -11,6 +11,7 @@ import LogInPage from "./Pages/Login";
 import { UserContext } from "./Contexts/UserContext";
 import AuthRoute from "./Routes/AuthRoute";
 import Checkout from "./Pages/Checkout";
+import ErrorRoute from "./Components/ErrorRoute.jsx";
 
 function App() {
   const [cart, setCart] = useState(() => {
@@ -58,7 +59,7 @@ function App() {
                 <Route path="/cart" element={<Cart />} />
                 <Route path="/login" element={<LogInPage />} />
                 <Route path="/checkout" element={<AuthRoute><Checkout/></AuthRoute>} />
-                <Route path="*" />
+                <Route path="*" element={<ErrorRoute/>}/>
               </Routes>
             </main>
           </UserContext.Provider>
